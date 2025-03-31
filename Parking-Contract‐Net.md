@@ -4,11 +4,11 @@ This example comprises two types of agents, one environment and the utilization 
 Full Code: https://github.com/laca-is/MASPY/blob/main/examples/ex_parking.py
 
 ## The Driver:
-  Starts with a budget Belief, a counter, and a wait value.
-  Plan check_price triggered by gaining the Goal checkPrice with the context Belief budget(Min,Max)
-     This plan considers the given price by the manager and returns a answer
-  Plan park_on_spot triggered by gaining the Goal park(ParkingName, ID)
-     With this plan the Driver parks on the given spot and after a while (wait value) leaves it
+  - Starts with a budget Belief, a counter, and a wait value.
+  - Plan check_price triggered by gaining the Goal checkPrice with the context Belief budget(Min,Max)
+     - This plan considers the given price by the manager and returns a answer
+  - Plan park_on_spot triggered by gaining the Goal park(ParkingName, ID)
+     - With this plan the Driver parks on the given spot and after a while (wait value) leaves it
 ```python
 class Driver(Agent):
     def __init__(self, agt_name, budget, counter, wait):
