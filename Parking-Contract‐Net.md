@@ -58,12 +58,14 @@ class Manager(Agent):
        ...
 ```
 
-The Environment:
+The Parking:
+  - Starts 'n' spots percepts
+  - The Environment Plan park_spot for an Agent to Park in a spot with a given ID
+  - The Environment Plan leave_spot for an Agent to Leave its spot
 ```python
 class Parking(Environment):
     def __init__(self, env_name,nr_spots=10):
         super().__init__(env_name)
-        self.create(Percept("sold_spots",0,"Spots",False))
         self.print(f"Starting parking with {nr_spots} spots")
         for n in range(1,nr_spots+1):
             self.create(Percept("spot",(n,"free"),"Spots",False))
