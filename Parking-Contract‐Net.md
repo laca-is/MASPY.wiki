@@ -14,9 +14,11 @@ class Driver(Agent):
 
     @pl(gain,Goal("checkPrice",Any),Belief("budget",(Any,Any)))
     def check_price(self,src,given_price,budget):
+       ...
 
     @pl(gain,Goal("park",(Any,Any)))
     def park_on_spot(self,src,spot):
+       ...
 ```
 
 The Manager:
@@ -30,12 +32,15 @@ class Manager(Agent):
 
     @pl(gain,Goal("broadcast_price"), Belief("spotPrice",Any))
     def send_price(self,src,spot_price):
+       ...
 
     @pl(gain,Goal("offer_answer",(Any,Any)), Belief("minPrice",Any))
     def offer_response(self,src,offer_answer,min_price):
+       ...
 
     @pl(gain,Goal("SendSpot",Any), Belief("spot",(Any,"free"),"Parking"))        
     def send_spot(self, src, agent, spot):
+       ...
 ```
 
 The Environment:
@@ -49,8 +54,10 @@ class Parking(Environment):
             self.create(Percept("spot",(n,"free"),"Spots",False))
 
     def park_spot(self, agt, spot_id):
+       ...
     
     def leave_spot(self, agt):
+       ...
 
 ```
 
