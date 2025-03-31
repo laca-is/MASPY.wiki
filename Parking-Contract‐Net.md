@@ -7,7 +7,7 @@ Full Code: https://github.com/laca-is/MASPY/blob/main/examples/ex_parking.py
   - Starts with a budget Belief, a counter, and a wait value.
   - Plan check_price triggered by gaining the Goal checkPrice with the context Belief budget(Min,Max)
      - This plan considers the given price by the manager and returns a answer
-  - Plan park_on_spot triggered by gaining the Goal park(ParkingName, ID)
+  - Plan park_on_spot triggered by gaining the Goal park(Parking, ID)
      - With this plan the Driver parks on the given spot and after a while (wait value) leaves it
 ```python
 class Driver(Agent):
@@ -28,6 +28,15 @@ class Driver(Agent):
 ```
 
 The Manager:
+  - Starts with Beliefs about the desired price for a spot and its minimal price.
+  - Also, a Goal for broadcasting the desired price.
+  - Plan send_price triggered by gaining the Goal broadcast_price with the context Belief spotPrice(Value)
+    - This plan send the desired price (Value) to every Driver
+  - Plan offer_response triggered by gaining the Goal offer_answer(Offer,Answer) with context Belief minPrice(Value)
+    - This plan considers the Driver response and answers him
+  - Plan send_spot triggered by gaining the Goal SendSpot(Agent) with context Belief spot(ID,"free") from Parking
+    - This plan is only executed when a spot is successfully sold to a Driver Agent and there's a spot "free"
+    - It then sends the spot to the Driver in question for it to park
 ```python
 class Manager(Agent):
     def __init__(self, agt_name=None):
