@@ -27,7 +27,7 @@ class Driver(Agent):
        ...
 ```
 
-The Manager:
+## The Manager:
   - Starts with Beliefs about the desired price for a spot and its minimal price.
   - Also, a Goal for broadcasting the desired price.
   - Plan send_price triggered by gaining the Goal broadcast_price with the context Belief spotPrice(Value)
@@ -58,7 +58,7 @@ class Manager(Agent):
        ...
 ```
 
-The Parking:
+## The Parking:
   - Starts 'n' spots percepts
   - The Environment Plan park_spot for an Agent to Park in a spot with a given ID
   - The Environment Plan leave_spot for an Agent to Leave its spot
