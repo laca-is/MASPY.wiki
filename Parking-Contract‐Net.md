@@ -79,4 +79,7 @@ class Parking(Environment):
 ```
 
 # Execution Results for Different Driver Numbers
+
+![image](https://github.com/user-attachments/assets/df0cbfe3-28eb-4245-9d50-c522b9a2166c)
+
 ![barchart2](https://github.com/user-attachments/assets/6c73f314-9175-42da-82b7-cc3655a3dade)
