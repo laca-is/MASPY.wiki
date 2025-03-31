@@ -1,3 +1,4 @@
+# UML Diagram of the Parking Example
 ![maspy-parking-diag](https://github.com/user-attachments/assets/9e43a855-bccc-46c5-84ef-0afe28b95f09)
 This example comprises two types of agents, one environment and the utilization of a communication protocol for the negotiation.
 
@@ -10,6 +11,12 @@ class Driver(Agent):
         self.wait_time = wait
         self.last_price = 0
         self.add(Belief("budget",budget,adds_event=False))
+
+    @pl(gain,Goal("checkPrice",Any),Belief("budget",(Any,Any)))
+    def check_price(self,src,given_price,budget):
+
+    @pl(gain,Goal("park",(Any,Any)))
+    def park_on_spot(self,src,spot):
 ```
 
 The Manager:
@@ -20,6 +27,15 @@ class Manager(Agent):
         self.add(Belief("spotPrice",15,adds_event=False))
         self.add(Belief("minPrice",10,adds_event=False))
         self.add(Goal("broadcast_price"))
+
+    @pl(gain,Goal("broadcast_price"), Belief("spotPrice",Any))
+    def send_price(self,src,spot_price):
+
+    @pl(gain,Goal("offer_answer",(Any,Any)), Belief("minPrice",Any))
+    def offer_response(self,src,offer_answer,min_price):
+
+    @pl(gain,Goal("SendSpot",Any), Belief("spot",(Any,"free"),"Parking"))        
+    def send_spot(self, src, agent, spot):
 ```
 
 The Environment:
@@ -31,6 +47,11 @@ class Parking(Environment):
         self.print(f"Starting parking with {nr_spots} spots")
         for n in range(1,nr_spots+1):
             self.create(Percept("spot",(n,"free"),"Spots",False))
+
+    def park_spot(self, agt, spot_id):
+    
+    def leave_spot(self, agt):
+
 ```
 
 
