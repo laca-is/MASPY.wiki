@@ -77,6 +77,14 @@ class Parking(Environment):
        ...
 
 ```
+# Video of Example Execution
+Sample Execution of 5 Drivers:
+
+![ezgif-357f879d115893](https://github.com/user-attachments/assets/a449f1ef-18db-4ccd-8b32-34220890ef1e)
+
+Full Video:
+
+https://streamable.com/ef76ho
 
 # Execution Results for Different Driver Numbers
 
