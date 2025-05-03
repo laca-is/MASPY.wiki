@@ -1,119 +1,77 @@
+# Functions available for MASPY Agent Instances
+
+### Information Management
 ```python
-___.print_beliefs #  Print all agent's current beliefs-
-___.print_goals #  Print all agent's current goals
-___.print_plans #  Print all agent's current plans
-___.print_events #  Print all agent's current events
+add(data_type: Belief | Goal | Iterable[Belief | Goal], instant: bool = False) -> None
+# Adds one or more beliefs and(or) goals to the agent
+# Can choose to treat the new event instantly or not
+"""
+    Args: 
+        data_type (Belief, Goal, Beliefs and(or) Goals): The Information to be ddded
+        instant (bool): If the created Event will be treated instantly
+"""
 
+rm(self, data_type: Belief | Goal | Iterable[Belief | Goal], instant: bool = False) -> None
+# Removes one or more beliefs and(or) goals from the agent
+# Can choose to treat the new event instantly or not
 """
-Prints the given arguments with the agent's name as a prefix.
-Args:
-    *args: The arguments to be printed.
-    **kwargs: The keyword arguments to be printed.
-Returns:
-    None
+    Args: 
+        data_type (Belief, Goal, Beliefs and(or) Goals): The Information to be removed
+        instant (bool): If the created Event will be treated instantly
 """
-___.print(*args, **kwargs) 
 
+add_plan(plan: Plan | Iterable[Plan]) -> None
+# Adds one or more plans to the agent
 """
-Connects agent to a target
-Args: 
-    target - Channel, Environment or str
-	when target is str it searches for a file with str for its name
-Returns: 
-    Connected Channel, Environment or None
+    Args: 
+        plan (Plan or Plan List): The Plans to be added
 """
-___.connect_to(target: Environment | Channel | str)
 
+rm_plan(plan: Plan | Iterable[Plan]) -> None
+# Removes one or more plans from the agent
 """
-Disconnects agent from a target
-Args: 
-    target - Channel or Environment
-Returns: 
-    None
+    Args: 
+        plan (Plan or Plan List): The Plans to be removed
 """
-___.disconnect_from(target: Channel | Environment)
 
+has(data_type: Belief | Goal | Plan | Event) -> bool
+# Checks if the agent has a belief, goal, plan, or event
 """
-Adds one or more beliefs and(or) goals in agent
-Args: 
-    data_type - Belief, Goal, Beliefs and(or) Goals
-Returns: 
-    None
+    Args:
+         data_type (Belief, Goal, Plan, or Event): The Information to be checked
+    Returns:
+         bool: True if it has, False if not
 """
-___.add(data_type: Belief | Goal | Iterable[Belief | Goal])
 
+perceive(env_name: str | list[str])
+# Perceives the specified environment(s) and updates the agent's beliefs.
 """
-Removes one or more beliefs and(or) goals from agent
-Args: 
-    data_type - Belief, Goal, Beliefs and(or) Goals
-Returns: 
-    None
+    Args:
+        (str or list of strs): The name of the environment or a list of environment names to perceive.
+            env_name can also accept "all" to perceive all connected environments.
 """
-___.rm(data_type: Belief | Goal | Iterable[Belief | Goal])
+```
 
-"""
-Adds one or more plans in agent
-Args: 
-    plan - Plan or Plan List
-Returns: 
-    None
-"""
-def add_plan(plan: Plan | List[Plan]):
+### Printing
 
-"""
-Removes one or more plans from agent
-Args: 
-    plan - Plan or Plan List
-Returns: 
-    None
-"""
-def rm_plan(plan: Plan | List[Plan]):
+```python
+# Properties:
+print_beliefs #  Prints all the agent's current beliefs
+print_goals   #  Prints all the agent's current goals
+print_plans   #  Prints all the agent's current plans
+print_events  #  Prints all the agent's current events
 
+print(*args, **kwargs) -> None
+# Prints the given arguments with the agent's name as a prefix.
 """
-Checks if the agent has an belief, goal, plan or event
-Args:
-    data_type - Belief, Goal, Plan or Event
-Returns:
-    bool: True if has, False if not
+  Args:
+      *args: The arguments to be printed.
+      **kwargs: The keyword arguments to be printed.
 """
-___.has(data_type: Belief | Goal | Plan | Event)
+```
 
-"""
-Creates an test event for the given data_type
-Args:
-	data_type: The Belief or Goal to be tested
-Returns:
-	None
-"""
-___.test(self, data_type: Belief | Goal)
-
-"""
-Suspends the current plan for a given time or until a certain event is received.
-Args:
-	timeout: The time in seconds to suspend the plan. Defaults to None.
-	event: The event to wait for. Defaults to None.
-Returns:
-	None
-"""
-___.wait(timeout: Optional[float] = None, event: Optional[Event] = None)
-
-"""  
-Retrieves a specific data from the agent's knowledge on the given data_type and search parameters
-Args:
-    data_type - Belief, Goal, Plan or Event: The type of data to retrieve.
-    search_with - Belief, Goal, Plan or Event: The info to search with. Defaults to None.
-    all - bool: Whether to return all matching data or just the first match. Defaults to False.
-    ck_chng - bool: Whether to check the changes argument in the data. Defaults to True.
-    ck_type - bool: Whether to check the type of the data. Defaults to True.
-    ck_args - bool: Whether to check the arguments of the data. Defaults to True.
-    ck_src - bool: Whether to check the source of the data. Defaults to True.
-Returns:
-    List[data] | data: The retrieved data of the specified type.
-    If no matches are found, returns None.
-"""  
-___.get(data_type: Belief | Goal | Plan | Event,
-        search_with:  Belief | Goal | Plan | Event = None,
-        all = False, ck_chng=True, ck_type=True, ck_args=True, ck_src=True)
+### Communication
+```python
 """
 ACTS = 	tell | untell |
 	tellHow | untellHow |
@@ -122,126 +80,128 @@ ACTS = 	tell | untell |
 	askOneReply | askAllReply | askHowReply
 
 MSG = Belief | Ask | Goal | Plan | List[Belief | Ask | Goal | Plan]
+"""
+send(target: str | List[str], act: ACTS, msg: MSG, channel: str = DEFAULT_CHANNEL)
+# Sends a message to a target agent or list of agents, optionally through a channel
+"""
+    Args:
+        target (str or List[str]): a broadcast, target agent name, or agent names to send the message to.
+        act (ACTS): The directive of the message.
+        msg (MSG): The message to send.
+        channel (str): The channel to send the message through. Defaults to DEFAULT_CHANNEL.
+    Returns:
+        An MSG when a reply is being waited for. None otherwise.
+"""
+```
 
-Sends a message to target agent or agents, optionally through a channel
-Args:
-    target - str or List[str]: broadcast, target agent name or agents names to send the message to.
-    act - ACTS: The directive of the message.
-    msg - MSG: The message to send.
-    channel - str: The channel to send the message through. Defaults to DEFAULT_CHANNEL.
-Returns:
-    None
+### Connection
+```python
+connect_to(target: Environment | Channel | str) -> Environment | Channel | None
+# Connects agent to a target
 """
-___.send(target: str | List[str], act: ACTS, msg: MSG, channel: str = DEFAULT_CHANNEL)
+    Args: 
+        target (Channel, Environment): Connects to the given instance
+	       (str): Searches for a file with 'str' filename to connect
+    Returns: 
+        Connected Environment or Channel
+        None when no connectable target found
+"""
 
+disconnect_from(target: Environment | Channel | str)
+# Disconnects the agent from a target
 """
-Finds another agent's name also connected in an Environment or Channel
-Args:
-    agent_name - str or list[str]: The class agent or list containing the class name and instance name.
-    cls_type - str or None: The type of class to search in. Defaults to None.	
-    cls_name - str or None: The name of the class to search in. Defaults to None.
-Returns:
-    list[str] or None: A list of the names of the agents with the provided specifications.
+    Args: 
+        target (Environment, Channel, or str): Disconnects from the connected target
 """
-___.list_agents(agent_class: str | list[str],
+```
+
+### Search
+```python
+get(data_type: Belief | Goal | Plan | Event,
+    search_with:  Belief | Goal | Plan | Event = None,
+    all = False, ck_chng=True, ck_type=True, ck_args=True, ck_src=True) 
+-> Belief | Goal | Plan | Event | List[Belief | Goal | Plan | Event] | None
+# Retrieves specific data from the agent's knowledge on the given data_type and search parameters
+"""
+    Args:
+        data_type (Belief, Goal, Plan, or Event): The type of data to retrieve.
+        search_with (Belief, Goal, Pla,n or Event): The info to search with. Defaults to None.
+        all (bool): Whether to return all matching data or just the first match. Defaults to False.
+        ck_chng (bool): Whether to check the changes argument in the data. Defaults to True.
+        ck_type (bool): Whether to check the type of the data. Defaults to True.
+        ck_args (bool): Whether to check the arguments of the data. Defaults to True.
+        ck_src (bool): Whether to check the source of the data. Defaults to True.
+    Returns:
+        Belief, Goal, Plan, Event, or a list of these: The retrieved data of the specified type.
+        None: If no matches are found, it returns None.
+"""  
+
+list_agents(agent_class: str | List[str],
   	    cls_type: Optional[str] = None,
-  	    cls_name: Optional[str] = None)
+  	    cls_name: Optional[str] = None) 
+-> List[str] | None
+# Finds other agent(s) name(s) also connected to an Environment or Channel
+"""
+    Args:
+        agent_name (str or List[str]): The class agent or list containing the class name and instance name.
+        cls_type (str or None): The type of class to search in. Defaults to None.	
+        cls_name (str or None): The name of the class to search in. Defaults to None.
+    Returns:
+        list[str]: A list of the names of the agents with the provided specifications.
+        None: When no agent with the specifications is found.
+"""
+```
+
+### Intention Management
+```python
+wait(timeout: Optional[float] = None, event: Optional[Event] = None) -> None
+# Suspends the current plan for a given time or until a certain event is received.
+"""
+    Args:
+	timeout (float or None): The time in seconds to suspend the plan. Defaults to None.
+	event (Event or None): The event to wait for. Defaults to None.
+"""
+
+drop_all_desire(data_type: Belief | Goal) -> None
+# Stops and removes all intentions and events from the agent that contain the given data_type.
+"""
+    Args:
+	data_type (Belief or Goal): The data type used to remove intentions and events.
+"""
+
+drop_desire(data_type: Belief | Goal) -> None
+# Stops and removes the oldest intention and event from the agent that contains the given data_type.
+"""
+    Args:
+	data_type (Belief or Goal): The data type used to remove the intention and event.
 
 """
-Perceives the specified environment(s) and updates the agent's beliefs.
-Args:
-    env_name str or list[str]: The name of the environment or a list of environment names to perceive.
-        env_name can also accepts "all" to perceive all connected environments.
-Returns:
-    None:
-"""
-___.perceive(env_name: str | list[str])
 
+drop_all_event(data_type: Belief | Goal)
+# Removes all events from the agent that contain the given data_type.
 """
-# Depreciated Method: Now you should directly use the environment function #
-Retrieves the environment instance with the given name to make an action
-Args:
-    env_name - str: The name of the environment to retrieve.
-Returns:
-    Environment or None: The retrieved environment or None found.
+   Args:
+	data_type (Belief or Goal): The data type used to remove the events.
 """
-___.action(env_name: str)
 
+drop_event(data_type: Belief | Goal)
+# Removes the oldest event from the agent that contains the given data_type.
 """
-Stops and Removes all intentions and events from the intention and event list that both contains the given data_type.
-Args:
-	data_type: The data type to remove from the intentions.
-Returns:
-	None
+   Args:
+	data_type (Belief or Goal): The data type used to remove the event.
 """
-___.drop_all_desire(data_type: Belief | Goal)
 
+drop_all_intention(data_type: Belief | Goal)
+# Stops and removes all intentions from the agent that contain the given data_type.
 """
-Stops and Removes the oldest intention and event from the intention and event list that both contains the given data_type.
-Args:
-	data_type: The data type to remove from the intentions.
-Returns:
-	None
+   Args:
+	data_type (Belief or Goal): The data type used to remove the intentions.
 """
-___.drop_desire(data_type: Belief | Goal)
 
+drop_intention(data_type: Belief | Goal)
+# Stops and removes the intention from the agent that contains the given data_type.
 """
-Removes all events from the event list that contains the given data_type.
-Args:
-	data_type: The data type to remove from the intentions.
-Returns:
-	None
+   Args:
+	data_type (Belief or Goal): The data type used to remove the intention.
 """
-___.drop_all_event(data_type: Belief | Goal)
-
-"""
-Removes the oldest event from the event list that contains the given data_type.
-Args:
-	data_type: The data type to remove from the intentions.
-Returns:
-	None
-"""
-___.drop_event(data_type: Belief | Goal)
-
-"""
-Stops and Removes all intentions from the intention list that contains the given data_type.
-Args:
-	data_type: The data type to remove from the intentions.
-Returns:
-	None
-"""
-___.drop_all_intention(data_type: Belief | Goal)
-
-"""
-Stops and Removes the oldest intention from the intention list that contains the given data_type.
-Args:
-	data_type: The data type to remove from the intentions.
-Returns:
-	None
-"""
-___.drop_intention(data_type: Belief | Goal)
-
-"""
-Start the agent reasoning cycle manually.
-Args:
-    None
-Returns:
-    None
-"""
-___.start()
-
-"""
-Stop the cycle of the agent.
-    
-This method stops the cycle of the agent by setting the `stop_flag` event to True,
-indicating that the cycle should be stopped. It also sets the `paused_agent` flag
-to True, indicating that the agent has been paused.Finally, it sets the `running`
-flag to False, indicating that the agent is no longer running.
-
-Args:
-    None
-Returns:
-    None
-"""
-___.stop_cycle()
 ```
