@@ -1,7 +1,7 @@
 # BDI Diagram of the Parking Example
 ![maspy-parking-diag](https://github.com/user-attachments/assets/9e43a855-bccc-46c5-84ef-0afe28b95f09)
 This example comprises two types of agents, one environment and the utilization of a communication protocol for the negotiation.
-Full Code: https://github.com/laca-is/MASPY/blob/main/examples/ex_parking.py
+Full Code: https://github.com/laca-is/MASPY/blob/main/examples/ex-parking.py
 
 ## The Driver:
   - Starts with a budget Belief, a counter, and a wait value.
