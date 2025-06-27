@@ -18,7 +18,12 @@ Returns:
 Admin().start_agents(agents: Union[list[Agent], Agent])
 
 """
-Connects any number agents to any number of Channels and Environments
+Stop the cycle of all agents in the system, ending the execution
+"""
+Admin().stop_all_agents()
+
+"""
+Connects any number of agents to any number of Channels and Environments
 Args:
     agents: Iterable[Agent] or Agent: The agent(s) to connect
     targets: Iterable[Environment or Channel], Environment or Channel: The target(s) to connect to
