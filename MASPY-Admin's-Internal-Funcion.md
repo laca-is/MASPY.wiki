@@ -18,9 +18,19 @@ Returns:
 Admin().start_agents(agents: Union[list[Agent], Agent])
 
 """
-Stop the cycle of all agents in the system, ending the execution
+Stops the cycle of all agents in the system, ending the execution
 """
 Admin().stop_all_agents()
+
+"""
+Shows all currently running agents
+"""
+Admin().print_running()
+
+"""
+Blocks all further instances of self.print
+"""
+Admin().block_prints()
 
 """
 Connects any number of agents to any number of Channels and Environments
