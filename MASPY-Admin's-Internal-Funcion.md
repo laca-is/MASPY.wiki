@@ -54,7 +54,7 @@ Args:
 Returns:
     None
 """ 
-Admin().set_logging(show_exec: bool, show_cycle: bool=False,
+Admin().console_settings(show_exec: bool, show_cycle: bool=False,
                 show_prct: bool=False, show_slct: bool=False, 
                 set_admin=True, set_agents=True,
                 set_channels=True, set_environments=True)
