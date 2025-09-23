@@ -1,4 +1,4 @@
-## Install
+## Installing MASPY
 
 To install [MASPY](https://pypi.org/project/maspy-ml/) you can use package-management system `pip`: 
 
