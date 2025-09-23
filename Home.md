@@ -1,3 +1,23 @@
+## Install
+
+To install [MASPY](https://pypi.org/project/maspy-ml/) you can use package-management system `pip`: 
+
+	pip install maspy-ml
+
+To update your already installed version of MASPY to the latest one, you can use:
+
+	pip install maspy-ml -U
+
+**MASPY needs `Python` 3.12+ to run correctly.**
+
+## Using MASPY
+
+### Import
+
+To use the Framework you need this simple import  ```from maspy import *``` , nothing more or less.
+
+Everything for ``MASPY`` to run correctly in imported this way.
+
 ## About MASPY
 
 The MASPY Framework is made of five main classes. 
