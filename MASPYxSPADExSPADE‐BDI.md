@@ -84,13 +84,14 @@ class Sender(Agent):
     @pl(gain, Goal("send_info", Any))
     def send_info(self, src, msg):
         self.print("Sending> {msg} to Receiver")
-        self.send("Recv",Goal("recv_info",msg)) 
+        self.send("Recv",achieve,Goal("recv_info",msg)) 
         self.stop_cycle()
   
 class Receiver(Agent):
-    @pl(gain, Goal("receive_info", Any))
+    @pl(gain, Goal("recv_info", Any))
     def recv_info(self, src, msg):
         self.print(f"Received: {msg} from {src}")
+        self.stop_cycle()
         
 if __name__ == "__main__":
     Sender(goals=Goal("send_info", "Hello"))    
