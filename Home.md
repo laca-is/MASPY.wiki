@@ -94,8 +94,8 @@ Here are some info about *Beliefs* and *Goals* being created and removed.
 
 ```python
 agent = DummyAgent("Ag")
-agent.add( Goal(key, args, source) )
-agent.rm( Goal(key, args, source) )
+agent.add( Goal(Name, Values, Source) )
+agent.rm( Goal(Name, Values, Source) )
         
 agent.add( Goal("check_house", {"Area": [50,100], "Rooms": 5}, ("Seller",27) ) )
 agent.add( Goal("SendInfo", ("Information",["List","of","Information",42]) ) )
@@ -110,8 +110,8 @@ agent.rm( Goal("walk", source=("trainer",2)) )
 
 ```python
 agent = DummyAgent("Ag")
-agent.add( Belief(Key, Args, Source, Adds_Event) )
-agent.rm( Belief(Key, Args, Source, Adds_Event) )
+agent.add( Belief(Name, Values, Source, Adds_Event) )
+agent.rm( Belief(Name, Values, Source, Adds_Event) )
 
 agent.add( Belief("Dirt", (("remaining",3),[(2,2),(3,7),(5,1)])) )
 agent.rm( Belief("spot",("A",4,"free"),"Parking",False) )
@@ -129,7 +129,7 @@ a context needed to be true to execute the plan *{Belief(s) or Goal(s)}*.
     context: Iterable[Belief | Goal] | Belief | Goal
 
     @pl(change, changed_data, context)
-    def foo(self,src, *changed_data.args, *context.args):
+    def foo(self,src, *changed_data.values, *context.values):
 ```
 
 Resuming the the driver example, you can implement a plan the following way:
@@ -255,7 +255,7 @@ class Park(Environment):
     def leave_spot(self, agt):
         spot = self.get(Percept("spot",("ID",driver)))
         if spot:
-            self.change(spot,(spot.args[0],"free"))
+            self.change(spot,(spot.values[0],"free"))
 ```
 
 #### Allowing agents to interact with an environment
