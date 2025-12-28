@@ -1,0 +1,67 @@
+# BDI Diagram of the Navigational Example
+![maspy-Walker-diag](https://github.com/user-attachments/assets/ea389b40-9437-4135-8884-07bb06098a3f)
+This example comprises _n_ walker agents, that are placed randomly in a 2D grid with configurable number of walls and dimensions. 
+
+<img width="400" height="399" alt="walker-map-3" src="https://github.com/user-attachments/assets/838aeb4c-3a2f-4c3c-9edf-044ffa824523" />      
+<img width="400" height="399" alt="walker4" src="https://github.com/user-attachments/assets/83654272-a8a0-4144-b26a-3a7cf6b9d415" />
+
+## The Walker:
+- Each walker agent partially trains to find the target, starting from their placed position.
+- These agents communicate exchanging information about the paths they took, the walls they found and the target location.
+- Agents can only perceive the position they are in. They cant see ahead of them, unless using their internal map.
+
+```python
+class Walker(Agent):
+    ddef __init__(self, name, map: Environment, episodes: int):
+        super().__init__(name, max_intentions=1)
+        self.filter_perceptions(add, focus, self.my_name)
+
+        # Adds Map Model to Policy and Trains on it
+        
+        self.add(Belief("Path_Graph", dict()))
+        self.add(Belief("Wall_Set", []))
+        self.add(Goal("move"))
+
+    @pl(gain, Goal("move"), Belief("target", (Any,Any)) & Belief("agt_position", (Any,Any), "Map"))
+    def best_move(self, src, target, position):
+        # Moves with A* Algorithm Based on Internal Map and Target
+        # Does a Manual Perception of Map
+        # Update of Map/Wall Beliefs and informs other Walkers
+        # When arrived, stops cycle, otherwise does another move
+
+
+    @pl(gain, Goal("move"), Belief("agt_position", (Any,Any), "Map"))
+    def make_move(self, src, position):
+        # Moves with best known action Based on Training
+        # Does a Manual Perception of Map
+        # Update of Map/Wall Beliefs and Informs other Walkers
+        # When arrived, sends targets to other Walkers and stops cycle, otherwise does another move 
+```
+
+## The Map:
+
+```python
+class Map(Environment):
+    def __init__(self, map_size, walls_prob):
+        super().__init__()
+        self.moves = {
+            "up": (0, -1),"down": (0, 1), 
+            "right": (1, 0), "left": (-1, 0),
+        }
+        positions = generate_map_with_walls(map_size*, target, walls_prob)
+
+        self.create(Percept("target", target))
+        for wall in positions[0]:
+            self.create(Percept("wall", wall))
+        self.create(Percept("position", positions[1], listed))
+        self.possible_starts = "off-policy"
+        
+    def on_connect(self, agt):
+        # When a Walker connects to Map, assign random position
+        # Saved as an Map Percept
+
+    @action(listed, ["up", "down", "left", "right"], move_transition)
+    def move(self, agt, direction):
+        # Moves Walker position on the Map based on direction.
+
+```
