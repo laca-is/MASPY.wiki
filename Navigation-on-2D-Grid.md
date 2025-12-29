@@ -1,5 +1,6 @@
 # BDI Diagram of the Navigational Example
 ![maspy-Walker-diag](https://github.com/user-attachments/assets/ea389b40-9437-4135-8884-07bb06098a3f)
+
 This example comprises _n_ walker agents, that are placed randomly in a 2D grid with configurable number of walls and dimensions. 
 
 |Pygame UI| Example Diagram|
@@ -82,5 +83,7 @@ class Map(Environment):
 ```
 # Video of Example Execution
 Sample Execution of 6 walkers, 10x10 Map with 20% walls
+
 Each Walker Trains with 2000 episodes
+
 ![walker-vid](https://github.com/user-attachments/assets/96aabc5b-8055-456c-a5a0-bcdac3ce0e54)
