@@ -18,6 +18,9 @@ This example comprises _n_ walker agents, that are placed randomly in a 2D grid 
 - Each walker agent partially trains to find the target, starting from their placed position.
 - These agents communicate exchanging information about the paths they took, the walls they found and the target location.
 - Agents can only perceive the position they are in. They cant see ahead of them, unless using their internal map.
+  - This is done with the Agent's internal method filter_perceptions() adding a focus to oly perceive percepts with the agent name
+- Agents start with the Path and Wall Beliefs empty, and the Goal to move
+- Its during the Walker initialization that the partial training happens.
 
 ```python
 class Walker(Agent):
@@ -48,7 +51,12 @@ class Walker(Agent):
 ```
 
 ## The Map:
-
+- Can have any 2 dimensional sizes and a set number of percetage of walls
+  - With a larger Wall percentage, an error can happen where the Map can be impossible to traverse completely.
+  - When this occurs the Systems throws a error in generate_map_with_walls()
+- Starts with a perception for the random target and for the walls
+- Whenever a new Walker connects to the Map, it is assigned a random position
+  - This position is set to be at least 2 cells of distance of the target.
 ```python
 class Map(Environment):
     def __init__(self, map_size, walls_prob):
