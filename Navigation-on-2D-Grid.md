@@ -1,18 +1,16 @@
 # BDI Diagram of the Navigational Example
 ![maspy-Walker-diag](https://github.com/user-attachments/assets/ea389b40-9437-4135-8884-07bb06098a3f)
 This example comprises _n_ walker agents, that are placed randomly in a 2D grid with configurable number of walls and dimensions. 
-<table>
-<tr>
-<th>Pygame UI</th>
-<th>Example Diagram</th>
-</tr>
-<tr>
-<td>
-<img width="400" height="399" alt="walker-map-3" src="https://github.com/user-attachments/assets/838aeb4c-3a2f-4c3c-9edf-044ffa824523" />     
-</td>
-<td> 
-<img width="400" height="399" alt="walker4" src="https://github.com/user-attachments/assets/83654272-a8a0-4144-b26a-3a7cf6b9d415" />
-</td>
+
+|Pygame UI| Example Diagram|
+|---|---|
+|<img width="400" height="399" alt="walker-map-3" src="https://github.com/user-attachments/assets/838aeb4c-3a2f-4c3c-9edf-044ffa824523" />|<img width="400" height="399" alt="walker4" src="https://github.com/user-attachments/assets/83654272-a8a0-4144-b26a-3a7cf6b9d415" />|
+
+## Reproduction of this Example
+Requirements:
+- [MASPY Framework](https://github.com/laca-is/MASPY)
+- [MASPY-GUI](https://github.com/laca-is/MASPY-GUI)
+- [Pygame](https://github.com/pygame/pygame)
 
 ## The Walker:
 - Each walker agent partially trains to find the target, starting from their placed position.
@@ -85,9 +83,3 @@ class Map(Environment):
 # Video of Example Execution
 Sample Execution of 10 walkers, 10x10 Map with 20% walls
 ![walker-vid](https://github.com/user-attachments/assets/96aabc5b-8055-456c-a5a0-bcdac3ce0e54)
-
-## Replication
-Requirements:
-- MASPY Framework
-- MASPY-GUI
-- Pygame
