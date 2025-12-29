@@ -9,9 +9,12 @@ This example comprises _n_ walker agents, that are placed randomly in a 2D grid 
 
 ## Reproduction of this Example
 Requirements:
-- [MASPY Framework](https://github.com/laca-is/MASPY)
-- [MASPY-GUI](https://github.com/laca-is/MASPY-GUI)
-- [Pygame](https://github.com/pygame/pygame)
+- Install
+  - [MASPY Framework](https://github.com/laca-is/MASPY)
+  - [MASPY-GUI](https://github.com/laca-is/MASPY-GUI)
+  - [Pygame](https://github.com/pygame/pygame)
+- Download and Run
+  - [Navigation Example Code](https://github.com/laca-is/MASPY/tree/main/examples/2D-Navigation-Learn)
 
 ## The Walker:
 - Each walker agent partially trains to find the target, starting from their placed position.
