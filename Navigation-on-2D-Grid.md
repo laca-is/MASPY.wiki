@@ -1,5 +1,12 @@
 # BDI Diagram of the Navigational Example
 ![maspy-Walker-diag](https://github.com/user-attachments/assets/ea389b40-9437-4135-8884-07bb06098a3f)
+The diagram presents the connections between agents and the environment, and the actions of agents through beliefs and goals.
+- The Walker has: 
+  - two initial Beliefs: path_graph and wall_set, for its internal map and one goal: move, for finding the target.
+  - two Plans, both using the goal to move: one when he doesnt know the target, and another when he does.
+- The Map has:
+  - two initial Percepts: the target itself and the agent position.
+  - one Action: for moving in a specified direction. 
 
 This example comprises _n_ walker agents, that are placed randomly in a 2D grid with configurable number of walls and dimensions. 
 
