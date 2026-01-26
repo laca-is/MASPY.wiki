@@ -14,6 +14,8 @@ This example comprises _n_ walker agents, that are placed randomly in a 2D grid 
 |---|---|
 |<img width="400" height="399" alt="walker-map-3" src="https://github.com/user-attachments/assets/838aeb4c-3a2f-4c3c-9edf-044ffa824523" />|<img width="400" height="399" alt="walker4" src="https://github.com/user-attachments/assets/83654272-a8a0-4144-b26a-3a7cf6b9d415" />|
 
+### [Video of Full Presentation and Execution of the Example](https://www.youtube.com/watch?v=lCmhwQbLJls)
+
 ## Reproduction of this Example
 Requirements:
 - Install
