@@ -31,7 +31,7 @@ The MASPY Framework is made of five main classes.
 
 Each Agent follows the BDI reasoning and each cycle occors as presented in the following diagram:
 
-<img width="1112" height="522" alt="maspy-REASONING-CYCLE" src="https://github.com/user-attachments/assets/e85e41e0-ca1a-4490-872f-1f0a5e8bb994" />
+!["maspy-REASONING-CYCLE"](https://github.com/user-attachments/assets/e85e41e0-ca1a-4490-872f-1f0a5e8bb994)
 
 ### Creating a new Agent
 
