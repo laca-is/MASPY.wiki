@@ -27,11 +27,11 @@ The MASPY Framework is made of five main classes.
   - The Admin Class for configuration and control of the system 
   - The Learning Class for Modelling an Environment Instance into ML ready training
 
-![maspy-CLASSES](https://github.com/user-attachments/assets/cbdcccae-ede1-47d5-a50f-4534c26fea1d)
+<img width="952" height="704" alt="maspy-CLASSES" src="https://github.com/user-attachments/assets/1bd88df2-3cdf-4209-84be-3e4030c0710b" />
 
 Each Agent follows the BDI reasoning and each cycle occors as presented in the following diagram:
 
-![maspy-REASONING_learn](https://github.com/user-attachments/assets/de626c6e-f171-4fea-a66d-c34cfca1ca28)
+<img width="1112" height="522" alt="maspy-REASONING-CYCLE" src="https://github.com/user-attachments/assets/e85e41e0-ca1a-4490-872f-1f0a5e8bb994" />
 
 ### Creating a new Agent
 
