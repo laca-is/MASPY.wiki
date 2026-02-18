@@ -94,6 +94,9 @@ class Map(Environment):
 
 ```
 # Video of Example Execution
+
+### [Video of Full Presentation and Execution of the Example](https://www.youtube.com/watch?v=lCmhwQbLJls)
+
 Sample Execution of 6 walkers, 10x10 Map with 20% walls
 
 Each Walker Trains with 2000 episodes
